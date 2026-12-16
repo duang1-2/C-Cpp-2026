@@ -410,7 +410,6 @@ bool player_move(int x, int y) {
     cur_player = WHITE;
     return true;
 }
-
 void print_board() {
     printf("\n   ");
     for (int j = 0; j < N; j++) printf("%2d", j);
