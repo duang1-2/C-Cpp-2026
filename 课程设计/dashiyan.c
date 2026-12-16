@@ -4,6 +4,8 @@
 #include <math.h>
 #include <time.h>
 #include <stdbool.h>
+#include <window.h>
+#include <windows.h>
 #define N 15
 #define EMPTY 0
 #define BLACK 1
@@ -424,6 +426,86 @@ void print_board() {
         printf("\n");
     }
     printf("Difficulty: %d (1/2/3切换, R重开)\n", difficulty);
+}
+void run_gui() {
+    int cell = 40, margin = 40;
+    int W = (N - 1) * cell + margin * 2;
+    int H = W + 60;
+
+    HWND hwnd = GetConsoleWindow();
+    HDC hdc = GetDC(hwnd);
+    while (1) {
+        MSG msg;
+        while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
+            if (msg.message == WM_QUIT) return;
+            if (msg.message == WM_LBUTTONDOWN && !game_over && cur_player == BLACK) {
+                int mx = LOWORD(msg.lParam);
+                int my = HIWORD(msg.lParam);
+                int bx = (mx - margin + cell / 2) / cell;
+                int by = (my - margin + cell / 2) / cell;
+                if (in_bounds(bx, by) && board[bx][by] == EMPTY) {
+                    if (player_move(bx, by)) {
+                    }
+                }
+            }
+            TranslateMessage(&msg);
+            DispatchMessage(&msg);
+        }
+        if (!game_over && cur_player == WHITE) {
+            ai_move();
+        }
+        HBRUSH bg = CreateSolidBrush(RGB(220, 190, 140));
+        RECT rc = {0, 0, W, H};
+        FillRect(hdc, &rc, bg);
+        DeleteObject(bg);
+
+
+        HPEN pen = CreatePen(PS_SOLID, 1, RGB(0, 0, 0));
+        SelectObject(hdc, pen);
+        for (int i = 0; i < N; i++) {
+            MoveToEx(hdc, margin, margin + i * cell, NULL);
+            LineTo(hdc, margin + (N - 1) * cell, margin + i * cell);
+            MoveToEx(hdc, margin + i * cell, margin, NULL);
+            LineTo(hdc, margin + i * cell, margin + (N - 1) * cell);
+        }
+        DeleteObject(pen);
+
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                if (board[i][j] == EMPTY) continue;
+                int cx = margin + i * cell;
+                int cy = margin + j * cell;
+                HBRUSH brush = CreateSolidBrush(board[i][j] == BLACK ? RGB(0, 0, 0) : RGB(255, 255, 255));
+                HPEN bpen = CreatePen(PS_SOLID, 1, RGB(0, 0, 0));
+                SelectObject(hdc, brush);
+                SelectObject(hdc, bpen);
+                Ellipse(hdc, cx - cell / 2 + 3, cy - cell / 2 + 3, cx + cell / 2 - 3, cy + cell / 2 - 3);
+                DeleteObject(brush);
+                DeleteObject(bpen);
+            }
+        }
+
+        SetBkMode(hdc, TRANSPARENT);
+        SetTextColor(hdc, RGB(0, 0, 0));
+        char info[128];
+        if (game_over) {
+            sprintf(info, "Game Over! Winner: %s   Press R to Restart",
+                    winner == BLACK ? "Black" : (winner == WHITE ? "White" : "Draw"));
+        } else {
+            sprintf(info, "Turn: %s | Difficulty: %d (1/2/3) | R=Restart",
+                    cur_player == BLACK ? "Black" : "White", difficulty);
+        }
+        TextOutA(hdc, margin, W + 15, info, (int)strlen(info));
+        if (GetAsyncKeyState('R') & 0x8000) {
+            init_board();
+            Sleep(200);
+        }
+        if (GetAsyncKeyState('1') & 0x8000) { difficulty = 1; Sleep(200); }
+        if (GetAsyncKeyState('2') & 0x8000) { difficulty = 2; Sleep(200); }
+        if (GetAsyncKeyState('3') & 0x8000) { difficulty = 3; Sleep(200); }
+
+        Sleep(20);
+    }
 }
 int main() {
     init_network();
