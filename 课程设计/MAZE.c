@@ -4,19 +4,15 @@
 #include <math.h>
 #include <time.h>
 #include <stdbool.h>
-
 #define N 15
 #define EMPTY 0
 #define BLACK 1
 #define WHITE 2
 #define MAX_MOVES (N*N)
-
-// 神经网络尺寸
 #define IN_SIZE (N*N)
 #define H1 128
 #define H2 64
 #define OUT_SIZE (N*N)
-
 typedef struct {
     double W1[IN_SIZE][H1];
     double b1[H1];
@@ -27,16 +23,13 @@ typedef struct {
 } Network;
 
 Network net;
-
-// 棋盘
 int board[N][N];
 int move_list[MAX_MOVES][2];
 int move_cnt = 0;
 int cur_player = BLACK;
 int game_over = 0, winner = 0;
-int difficulty = 2; // 1简单 2中等 3困难
+int difficulty = 2;
 
-// MCTS 节点
 typedef struct Node {
     int x, y;
     int player;
@@ -135,7 +128,6 @@ void train_network_simple(int epochs) {
 bool in_bounds(int x, int y) {
     return x >= 0 && x < N && y >= 0 && y < N;
 }
-
 void init_board() {
     memset(board, 0, sizeof(board));
     move_cnt = 0;
@@ -143,7 +135,6 @@ void init_board() {
     game_over = 0;
     winner = 0;
 }
-
 int check_win(int x, int y, int p) {
     int dir[4][2] = {{1,0}, {0,1}, {1,1}, {1,-1}};
 
@@ -424,7 +415,7 @@ void print_board() {
     printf("\n");
 
     for (int i = 0; i < N; i++) {
-        printf("%2d ", i);r
+        printf("%2d ", i);
         for (int j = 0; j < N; j++) {
             if (board[i][j] == EMPTY) printf(" .");
             else if (board[i][j] == BLACK) printf(" X");
