@@ -5,7 +5,6 @@
 #include <algorithm>
 
 enum TTFlag {EXACT, LOWER_BOUND, UPPER_BOUND};
-
 struct TTEntry {
     int depth;
     int score;

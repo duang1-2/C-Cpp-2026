@@ -4,7 +4,6 @@
 #include <unordered_map>
 
 std::unordered_map<uint64_t, int> killVisited;
-
 bool maxKillSearch(int board[BOARD_SIZE][BOARD_SIZE], uint64_t hash, int role, int depth, int aiPlayer, int humanPlayer, std::vector<Point>& path);
 
 bool minKillSearch(int board[BOARD_SIZE][BOARD_SIZE], uint64_t hash, int role, int depth, int aiPlayer, int humanPlayer, std::vector<Point>& path);

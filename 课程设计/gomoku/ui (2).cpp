@@ -1,6 +1,5 @@
 #include "ui.h"
 #include <cmath>
-
 void DrawBoard() {
     int margin = CELL_SIZE / 2;
     DrawRectangle(OFFSET_X - margin, OFFSET_Y - margin, BOARD_PIXELS + CELL_SIZE, BOARD_PIXELS + CELL_SIZE, BEIGE);

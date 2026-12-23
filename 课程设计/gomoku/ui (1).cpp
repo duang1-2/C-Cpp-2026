@@ -4,7 +4,6 @@
 void DrawBoard() {
     int margin = CELL_SIZE / 2;
     DrawRectangle(OFFSET_X - margin, OFFSET_Y - margin, BOARD_PIXELS + CELL_SIZE, BOARD_PIXELS + CELL_SIZE, BEIGE);
-
     for (int i = 0; i < BOARD_SIZE; ++i) {
         int pos = i * CELL_SIZE;
         DrawLine(OFFSET_X, OFFSET_Y + pos, OFFSET_X + BOARD_PIXELS, OFFSET_Y + pos, DARKGRAY);

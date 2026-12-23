@@ -4,7 +4,6 @@
 #include "ai_kill.h"
 #include "zobrist.h"
 #include <algorithm>
-
 const int searchDepth = 6;
 const int killSearchDepth = 7;
 

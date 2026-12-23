@@ -19,7 +19,6 @@ bool isWin(const int board[BOARD_SIZE][BOARD_SIZE], int row, int col, int player
     }
     return false;
 }
-
 bool hasNeighbor(const int board[BOARD_SIZE][BOARD_SIZE], int r, int c, int dist) {
     for (int i = -dist; i <= dist; ++i) {
         for (int j = -dist; j <= dist; ++j) {

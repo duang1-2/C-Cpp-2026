@@ -1,6 +1,5 @@
 #include "zobrist.h"
 #include <random>
-
 uint64_t Zobrist::table[BOARD_SIZE][BOARD_SIZE][3];
 
 void Zobrist::init() {

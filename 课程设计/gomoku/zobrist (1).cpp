@@ -2,7 +2,6 @@
 #include <random>
 
 uint64_t Zobrist::table[BOARD_SIZE][BOARD_SIZE][3];
-
 void Zobrist::init() {
     std::mt19937_64 rng(123456789);
     std::uniform_int_distribution<uint64_t> dist;

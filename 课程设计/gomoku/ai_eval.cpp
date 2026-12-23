@@ -35,7 +35,6 @@ bool hasNeighbor(const int board[BOARD_SIZE][BOARD_SIZE], int r, int c, int dist
 
 int evaluateLine(int count, int block) {
     if (count >= 5) return SCORE_FIVE;
-
     if (block == 2) return 0;
 
     if (block == 1) {

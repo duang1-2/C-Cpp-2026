@@ -3,7 +3,6 @@
 #include <cstdlib>
 #include <unordered_map>
 #include <algorithm>
-
 enum TTFlag {EXACT, LOWER_BOUND, UPPER_BOUND};
 
 struct TTEntry {

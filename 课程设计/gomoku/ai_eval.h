@@ -8,7 +8,6 @@ const int SCORE_FIVE = 100000;
 const int SCORE_FOUR = 10000;
 const int SCORE_THREE = 1000;
 const int SCORE_TWO = 100;
-
 const int WIN_SCORE = MAX_SCORE - 1000;
 
 bool isWin(const int board[BOARD_SIZE][BOARD_SIZE], int row, int col, int player);

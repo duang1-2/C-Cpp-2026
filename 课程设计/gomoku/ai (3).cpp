@@ -20,7 +20,6 @@ void AIMove(GameContext& ctx) {
         PlacePiece(ctx, best.row, best.col);
         return;
     }
-
     best = GetDeepeningMove(ctx.board, ctx.aiRole, ctx.humanRole, searchDepth);
     if (best.row != -1) {
         PlacePiece(ctx, best.row, best.col);

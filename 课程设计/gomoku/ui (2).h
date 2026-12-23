@@ -1,7 +1,6 @@
 #pragma once
 #include "raylib.h"
 #include "game.h"
-
 void DrawBoard();
 void DrawPieces(const GameContext& ctx);
 void DrawPreview(const GameContext& ctx, Vector2 mouse);

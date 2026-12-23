@@ -8,7 +8,6 @@ std::unordered_map<uint64_t, int> killVisited;
 bool maxKillSearch(int board[BOARD_SIZE][BOARD_SIZE], uint64_t hash, int role, int depth, int aiPlayer, int humanPlayer, std::vector<Point>& path);
 
 bool minKillSearch(int board[BOARD_SIZE][BOARD_SIZE], uint64_t hash, int role, int depth, int aiPlayer, int humanPlayer, std::vector<Point>& path);
-
 std::vector<Point> findKillPoints(const int board[BOARD_SIZE][BOARD_SIZE], int role, int scoreThreshold, int aiPlayer, int humanPlayer) {
     std::vector<Point> result;
     for (int r = 0; r < BOARD_SIZE; ++r) {
