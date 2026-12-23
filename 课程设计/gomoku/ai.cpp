@@ -10,6 +10,7 @@ const int killSearchDepth = 7;
 void AIMove(GameContext& ctx) {
     Point best = {-1,-1};
 
+
     uint64_t currentHash = Zobrist::hashBoard(ctx.board);
     int tempBoard[BOARD_SIZE][BOARD_SIZE];
     std::copy(&ctx.board[0][0], &ctx.board[0][0] + BOARD_SIZE * BOARD_SIZE, &tempBoard[0][0]);
