@@ -2,6 +2,7 @@
 #include <vector>
 #include <utility>
 #include <atomic>
+
 const int BOARD_SIZE = 15;
 const int CELL_SIZE = 40;
 const int OFFSET_X = 100;

@@ -7,6 +7,7 @@ void DrawPieces(const GameContext& ctx);
 void DrawPreview(const GameContext& ctx, Vector2 mouse);
 void DrawBackButton(Vector2 mouse, Rectangle btnBack);
 void DrawGameStatus(const GameContext& ctx);
+
 void HandleMenuInput(GameContext& ctx, Vector2 mouse, Rectangle btnPVE, Rectangle btnPVP);
 bool HandleGameInput(GameContext& ctx, Vector2 mouse, Rectangle btnBack);
 

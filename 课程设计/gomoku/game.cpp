@@ -1,5 +1,6 @@
 #include "game.h"
 #include <algorithm>
+
 bool CheckWin(const int board[BOARD_SIZE][BOARD_SIZE], int row, int col, int player) {
     int dirs[4][2] = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};
     for (int i = 0; i < 4; ++i) {

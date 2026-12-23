@@ -4,6 +4,7 @@
 #include "ai.h"
 #include "zobrist.h"
 #include <thread>
+
 int main() {
     Zobrist::init();
     SetConfigFlags(FLAG_MSAA_4X_HINT);
