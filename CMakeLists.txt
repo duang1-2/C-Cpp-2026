@@ -29,6 +29,7 @@ add_executable(p09_safe_array_cpp  level1/p09_safe_array_cpp/main.cpp)
 
 add_executable(p10_zoo_cpp  level1/p10_zoo_cpp/main.cpp)
 
+
 add_executable(gomoku_other 课程设计/ai.cpp 课程设计/ai_eval.cpp 课程设计/main.cpp
         "课程设计/gomoku/ai (2).h"
         "课程设计/gomoku/ai (2).h"
